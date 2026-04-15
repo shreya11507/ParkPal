@@ -1,0 +1,27 @@
+kind = "mobile"
+previewPath = "/"
+title = "ParkPal"
+version = "1.0.0"
+id = "artifacts/parkpal"
+router = "expo-domain"
+
+[[integratedSkills]]
+name = "expo"
+version = "1.0.0"
+
+[[services]]
+ensurePreviewReachable = "/status"
+name = "expo"
+paths = [ "/" ]
+localPort = 24077
+
+[services.development]
+run = "pnpm --filter @workspace/parkpal run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/parkpal", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/parkpal", "run", "serve" ]
+
+[services.env]
+PORT = "24077"
+BASE_PATH = "/"
